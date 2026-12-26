@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme {
+  /* Minta-inspired warm studio palette */
+  --color-ivory: #F9F5EE;
+  --color-parchment: #F2ECE1;
+  --color-parchment-deep: #E8E0D2;
+  --color-surface: #FDFBF7;
+  --color-stone: #E8E1D5;
+
+  --color-emerald-950: #0B2D28;
+  --color-emerald-900: #0E3B35;
+  --color-emerald-800: #104F47;
+  --color-emerald-700: #18645A;
+
+  --color-mint-soft: #DDF0ED;
+  --color-mint: #4BC3B5;
+  --color-teal-bar: #2CA69B;
+
+  --color-coral: #EE6B47;
+  --color-coral-hover: #DF5A36;
+  --color-coral-soft: #FCEAE3;
+  --color-tangerine: #F08A3C;
+  --color-ochre: #E7A35A;
+
+  --color-ink: #142B27;
+  --color-ink-muted: #6B7873;
+  --color-taupe: #8C7F72;
+  --color-sage: #9CC2BC;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm diffused elevation */
+  --shadow-card: 0 1px 2px rgba(20, 43, 39, 0.04), 0 8px 24px -8px rgba(20, 43, 39, 0.07);
+  --shadow-elevated: 0 12px 36px -12px rgba(14, 59, 53, 0.14), 0 2px 6px rgba(14, 59, 53, 0.05);
+  --shadow-emerald: 0 24px 56px -18px rgba(11, 45, 40, 0.42);
+
+  /* Signature motion curves */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgba(16, 79, 71, 0.45);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature Minta botanical emerald hero surface with warm top-right glow */
+.aura-emerald-hero {
+  background-color: var(--color-emerald-900);
+  background-image:
+    radial-gradient(64% 72% at 92% 8%, rgba(238, 107, 71, 0.24) 0%, rgba(238, 107, 71, 0) 68%),
+    radial-gradient(58% 68% at 14% 12%, rgba(44, 166, 155, 0.24) 0%, rgba(44, 166, 155, 0) 65%),
+    linear-gradient(155deg, #104F47 0%, #0E3B35 54%, #0B2D28 100%);
+  box-shadow: var(--shadow-emerald);
+}
+
+.aura-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-stone);
+  box-shadow: var(--shadow-card);
+}
+
+.aura-eyebrow {
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.aura-scroll-stable {
+  scrollbar-gutter: stable;
+}
+
+/* Subtle warm custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(140, 127, 114, 0.28);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(140, 127, 114, 0.48);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* Keyframes */
+@keyframes aura-indeterminate {
+  0% {
+    transform: translateX(-100%) scaleX(0.45);
+  }
+  50% {
+    transform: translateX(35%) scaleX(0.7);
+  }
+  100% {
+    transform: translateX(220%) scaleX(0.45);
+  }
+}
+
+/* Vue Transitions — GPU-composited, zero layout shift */
+.page-fade-enter-active {
+  transition: opacity 240ms var(--ease-out-expo), transform 240ms var(--ease-out-expo);
+}
+
+.page-fade-leave-active {
+  transition: opacity 160ms var(--ease-out-expo), transform 160ms var(--ease-out-expo);
+}
+
+.page-fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.page-fade-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 200ms var(--ease-out-expo);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.toast-slide-enter-active {
+  transition: opacity 260ms var(--ease-out-expo), transform 260ms var(--ease-spring);
+}
+
+.toast-slide-leave-active {
+  transition: opacity 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+  position: absolute;
+  right: 0;
+  width: 100%;
+}
+
+.toast-slide-move {
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.toast-slide-enter-from {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.toast-slide-leave-to {
+  opacity: 0;
+  transform: translateX(14px);
+}
+
+.panel-fade-enter-active {
+  transition: opacity 180ms var(--ease-out-expo), transform 180ms var(--ease-out-expo);
+}
+
+.panel-fade-leave-active {
+  transition: opacity 140ms var(--ease-out-expo), transform 140ms var(--ease-out-expo);
+}
+
+.panel-fade-enter-from,
+.panel-fade-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
